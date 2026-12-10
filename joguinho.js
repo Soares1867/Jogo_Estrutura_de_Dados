@@ -46,20 +46,26 @@ class Jogo {
 
 
     criarElementos() {
-    this.instanciaChao = new Chao(1, this.chaoImg, 240, 252, 378, 180);
-    // Começa em cima (y = 20) e centraliza melhor no x
-    this.instanciaCaixa = new Caixa(1, this.caixaImg, 364, 100, 128, 128);
-}
+        //instanciamos  o Chão
+        this.instanciaChao = new Chao(1, this.chaoImg, 240, 252, 378, 180);
+        
+        
+    }
 
     desenharElementos() {
-        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);    //pega o context do canva, aquilo do livro *********************************************************
-        this.instanciaChao.desenhar(this.context);                              //faz a instancia desse chão chamar o desenhar passando o context como parametro
-        this.instanciaCaixa.desenhar(this.context);                             //faz a instancia desse caixa chamar o desenhar passando o context como parametro
+        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);    //pega o context do canva, aquilo do livro (não sei bem essa parte do codigo) ***********************************
+        if (this.instanciaChao){                                                
+            this.instanciaChao.desenhar(this.context);                          //faz a instancia desse chão chamar o desenhar passando o context como parametro
+        }
+        if (this.instanciaCaixa){
+            this.instanciaCaixa.desenhar(this.context);                         //faz a instancia desse caixa chamar o desenhar passando o context como parametro
+        }
+        
     }
 
 
     iniciarDesenho() {                              //teste do onload
-        if (this.chaoImg && this.caixaImg) {        //se a imagem do chão tiver sido carregada e a imagem da caixa
+        if (this.chaoImg) {        //se a imagem do chão tiver sido carregada e a imagem da caixa
             this.criarElementos();                  //faça essa instancia criarElemento
             this.desenharElementos();               //depos de criar as instancias com criarElementos, desenhamos elemento
         }
@@ -107,36 +113,45 @@ class Operacao {
     }
 
     push() {
-        if (this.emAndamento) {
+        if (this.emAndamento) {                        //iniciamos o atributo emAndamento falso, quando ele for verdadeiro vai entrar aqui e retornar
             return;
         }
 
-        this.emAndamento = true;
 
-        const caixa = this.jogo.instanciaCaixa;
 
-        // Posição final da caixa dentro da pilha
-        const destinoY = 236;
+        if (!this.jogo.caixaImg) {
+            console.log("Imagem da caixa ainda não carregou!");
+            return;
+        }
 
-        const velocidade = 3;
 
-        const animar = () => {
-            if (caixa.y < destinoY) {
-                caixa.y += velocidade;
+        
+        this.emAndamento = true;                       //se o atributo emAndamento for falso, mudamos para verdadeiro
+ 
+        // Cria a caixa surgindo no topo, alinhada horizontalmente com o centro do chão
+        this.jogo.instanciaCaixa = new Caixa(1, this.jogo.caixaImg, 364, 100, 128, 128);
 
-                if (caixa.y > destinoY) {
-                    caixa.y = destinoY;
+        const caixa = this.jogo.instanciaCaixa;        //a caixa vai receber o metodo instanicaCaixa da intancia
+        const destinoY = 236;                          // Posição final da caixa dentro da pilha
+        const velocidade = 3;                          //velocidade que a caixa vai descer
+
+        const animar = () => {                          //pedacinho onde vamos animar
+            if (caixa.y < destinoY) {                   //se a caixa não chegar no destino
+                caixa.y += velocidade;                  //caixa vai receber 3 no eixo y
+
+                if (caixa.y > destinoY) {               //se a caixa passar do destino
+                    caixa.y = destinoY;                 //caixa vai receber o valor do destino 
                 }
+ 
+                this.jogo.desenharElementos();          //a intancia jogo chamara o metodo desenharElemento
 
-                this.jogo.desenharElementos();
-
-                requestAnimationFrame(animar);
-            } else {
-                this.emAndamento = false;
+                requestAnimationFrame(animar);         //requestAnimationFrame com o parametro animar
+            } else { 
+                this.emAndamento = false;               //se a caixa ja esta no destino emAndamento atualiza para false
             }
         };
 
-        animar();
+        animar();                                       //chama animar
     }
 }
 
