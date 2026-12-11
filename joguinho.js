@@ -41,7 +41,11 @@ class Jogo {
         this.instanciaCaixa = null;
         this.instanciaChao = null;
 
+        this.pilha=[];
+
         this.operacao = new Operacao(this);  // instancia operacao
+
+
     }
 
 
@@ -57,8 +61,12 @@ class Jogo {
         if (this.instanciaChao){                                                
             this.instanciaChao.desenhar(this.context);                          //faz a instancia desse chão chamar o desenhar passando o context como parametro
         }
-        if (this.instanciaCaixa){
-            this.instanciaCaixa.desenhar(this.context);                         //faz a instancia desse caixa chamar o desenhar passando o context como parametro
+        
+        // Desenha todas as caixas da pilha, da base para o topo
+        //pseudo => Equanto o i for menor doque a quantidade da pilha (lenghth) desenha e depois soma 1
+        //fica assim, mas depois vou ver se consigo usar o size etc
+        for (let i = 0; i < this.pilha.length; i++) {      
+            this.pilha[i].desenhar(this.context);
         }
         
     }
@@ -87,12 +95,11 @@ class Jogo {
 
         chaoImg.src = "chao.png";
 
-        //intanciando a imagem do CHAO
+        //intanciando a imagem do CAIXA
         const caixaImg = new Image();
 
         caixaImg.onload = () => {           //trechinho do codigo para carregar a imagem do CHAO
             this.caixaImg = caixaImg;       //para essa intancia colocamos a imagem do CHAO
-            this.iniciarDesenho();    //faz a instancia chamar aquele metodo iniciarDesenho, porque o onload é para iniciar com a imagem ja carregada
         };
 
         caixaImg.onerror = () => {
@@ -125,22 +132,32 @@ class Operacao {
         }
 
 
-        
+
         this.emAndamento = true;                       //se o atributo emAndamento for falso, mudamos para verdadeiro
  
-        // Cria a caixa surgindo no topo, alinhada horizontalmente com o centro do chão
-        this.jogo.instanciaCaixa = new Caixa(1, this.jogo.caixaImg, 364, 100, 128, 128);
 
-        const caixa = this.jogo.instanciaCaixa;        //a caixa vai receber o metodo instanicaCaixa da intancia
-        const destinoY = 236;                          // Posição final da caixa dentro da pilha
-        const velocidade = 3;                          //velocidade que a caixa vai descer
+        // Índice que esta nova caixa vai ocupar
+        const indice = this.jogo.pilha.length;  //pega o indice atual que é lido pelo length na pilha
+        const id = indice + 1;               //o id da nova caixa vai ser o indice + 1
+
+
+
+        // Cria a caixa surgindo no topo, alinhada horizontalmente com o centro do chão
+        const caixinha = new Caixa(id, this.jogo.caixaImg, 364, 100, 128, 128);
+        this.jogo.pilha.push(caixinha);
+
+       // calculo agora não é só para uma caixinha, agora temos que calcular a proxima, e a proxima etc
+        const baseY = 236;                              // Posição final da primeira caixa dentro da pilha
+        const espaco_entre_caixas = 70;                         // quanto cada caixa acima sobe em relação à anterior
+        const destinoY = baseY - (indice * espaco_entre_caixas);
+        const velocidade = 5;                           // velocidade que a caixa vai descer
 
         const animar = () => {                          //pedacinho onde vamos animar
-            if (caixa.y < destinoY) {                   //se a caixa não chegar no destino
-                caixa.y += velocidade;                  //caixa vai receber 3 no eixo y
+            if (caixinha.y < destinoY) {                   //se a caixa não chegar no destino
+                caixinha.y += velocidade;                  //caixa vai receber 3 no eixo y
 
-                if (caixa.y > destinoY) {               //se a caixa passar do destino
-                    caixa.y = destinoY;                 //caixa vai receber o valor do destino 
+                if (caixinha.y > destinoY) {               //se a caixa passar do destino
+                    caixinha.y = destinoY;                 //caixa vai receber o valor do destino 
                 }
  
                 this.jogo.desenharElementos();          //a intancia jogo chamara o metodo desenharElemento
