@@ -1,0 +1,160 @@
+
+.container{
+
+    max-width: 900px;
+    margin:0 auto;
+    padding: 40px 20px; 
+    background: #042b49;
+}
+
+body{
+    background: #042b49;
+}
+
+h1{
+    margin-top: 0px;
+    margin-bottom: 2px;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+
+
+canvas {
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    background-color: #9e9b9b;
+}
+
+
+.controles{
+     margin-bottom: 5px;
+}
+
+#botaozinhoInicio {
+    background: #7dff88b2;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 10px 18px;
+    font-weight: bold; 
+    border: solid #0e5c14 ;
+    border-radius: 10px;
+}
+
+
+
+#botaozinhoReset {
+    background: #e49090;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 10px 18px;
+    font-weight: bold; 
+    border: solid #ff00009a ;
+    border-radius: 10px;
+}
+
+
+#botaozinhoPause {
+    background: #3aafb8;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 10px 18px;
+    font-weight: bold; 
+    border: solid #27757a ;
+    border-radius: 10px;
+}
+
+
+
+#botaozinhoPush {
+    background: #e8ec80;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 10px 18px;
+    font-weight: bold; 
+    border: solid #b6c02d ;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+.roteiro{
+    position: absolute;
+    left: 240px;
+    width: 450px;
+    height: 120px;
+    
+    background-color: #ffde59; /* cor inicial amarela/laranja */
+    border: 6px solid #ffbd59;
+
+    border-radius: 16px;
+    cursor: pointer;
+
+    line-height: 1.6;
+    color: #111827;
+    font-family: "Press Start 2P", monospace;
+    
+    top: 150px;
+
+
+}
+
+
+
+.popUp{
+    position: absolute;
+    left: 760px;
+    width: 200px;
+    height: 105px;
+    
+    background-color: #ffbf4f; /* cor inicial amarela/laranja */
+    border: 6px solid #ff751f;
+
+    border-radius: 16px;
+    cursor: pointer;
+
+    color: #111827;
+    font-family: "Press Start 2P", monospace;
+    
+
+    
+}
+
+
+.popUp .tituloCaixa{
+    display: block;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 1px; /*O titulo e as informações da descrição ficavam muito separados, isso aproxima ou afasta mais dependendo*/
+}
+
+.popUp .textinhoCaixa{
+    display: block;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 3px;  
+    text-align: left;
+}
+
+
+#A{
+    top: 150px;  
+}
+
+#B{
+    top: 272px;     
+}
+
+#C{
+    top: 392px;  
+}
+
+#D{
+    top: 512px;      
+}
+
