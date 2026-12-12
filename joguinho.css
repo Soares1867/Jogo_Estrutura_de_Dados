@@ -100,11 +100,88 @@ canvas {
     
     top: 150px;
 
+    /* Sempre que precisar abrir/fechar pop up usar essas duas linhas */
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+
+}
+
+.setinha{
+    border: none;                /* remove*/
+    height: 3px;                 /*espessura*/
+    width: 30px;
+    margin-top: 2px;
+    background-color: #000000;
+    margin-right: 15px;
+}
+
+.setinhaInclinada1{
+    border: none;                /* remove*/
+    height: 3px;                 /*espessura*/
+    width: 15px;
+    margin-top: 4px;
+    background-color: #000000;
+    transform: rotate(-35deg); /*ângulo em graus (use negativo para o outro lado) FONTE:GEMINI */
+}
+
+.setinhaInclinada2{
+    border: none;                /*remove borda*/
+    height: 3px;                 /*espessura*/
+    width: 15px;
+    margin-top: 2px;
+    background-color: #000000;
+    transform: rotate(35deg); /*ângulo em graus (use negativo para o outro lado) FONTE:GEMINI */
 
 }
 
 
+.textoRecolher{
+    color: #111827;
+    font-family: "Press Start 2P", monospace;
 
+
+}
+
+.trechoSetinha{
+    display: flex;
+    margin-top: 15px;
+}
+
+
+
+
+/*Recolher o popUp de desafio 1*/
+
+.roteiro.fechar {
+    width: 65px;  /* Tamanho do quadradinho fechado */
+    height: 60px;
+    display: flex;
+}
+
+/* Esconde o texto do desafio e a palavra "Recolher" quando fechado */
+.roteiro.fechar .textinhoCaixa,
+.roteiro.fechar .textoRecolher {
+    display: none;
+}
+
+
+/* Gira a sua seta em 180 graus quando recolhido */
+.seta {
+    transition: transform 0.3s ease;
+}
+
+.roteiro.fechar .seta {
+    position: absolute;  /*lembrar que position tem como referencia algo, no caso é a tela geral*/
+    left: 20px;
+    top: 25px;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+
+
+
+/*popUp de descrição*/
 .popUp{
     position: absolute;
     left: 760px;
@@ -147,7 +224,7 @@ canvas {
 }
 
 #B{
-    top: 272px;     
+    top: 272px;      /* ajuste vertical */
 }
 
 #C{
@@ -155,6 +232,7 @@ canvas {
 }
 
 #D{
-    top: 512px;      
+    top: 512px;      /* ajuste vertical */
 }
+
 
