@@ -23,16 +23,20 @@
         </div>
         
         <canvas id="canvas" width="900" height="500"></canvas>
-        <button id="desafio1" class="roteiro">
-            <div class="setinha">
-                
-            </div>
-
-            <div class="pontilhado"></div>
-
+        <button id="desafio1" class="roteiro" onclick="this.classList.toggle('fechar')">
             <div>
                 <span class="textinhoCaixa"> DESAFIO 1: Seguindo a ideia de pilha, empilhe 
                 as caixas do mais pesado ao mais leve.</span>
+            </div>
+
+            <div class="trechoSetinha">
+                <div class="seta">
+                    <div class="setinhaInclinada1"></div>
+                    <div class="setinha"></div>
+                    <div class="setinhaInclinada2"></div>
+                </div>
+                
+                <div class="textoRecolher">Recolher</div>
             </div>
         </button>
 
