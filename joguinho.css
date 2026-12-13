@@ -82,6 +82,19 @@ canvas {
 }
 
 
+#botaozinhoPop {
+    background: #df93da;
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 10px 18px;
+    font-weight: bold; 
+    border: solid #750564 ;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
 .roteiro{
     position: absolute;
     left: 240px;
@@ -235,4 +248,17 @@ canvas {
     top: 512px;      /* ajuste vertical */
 }
 
+.popUp.azul{
 
+    background-color: #10afff; /* cor inicial amarela/laranja */
+    border: 6px solid #0346c4;
+
+}
+
+
+.popUp.verde{
+
+    background-color: #10ff10; /* cor inicial amarela/laranja */
+    border: 6px solid #0d3d05;
+
+}
