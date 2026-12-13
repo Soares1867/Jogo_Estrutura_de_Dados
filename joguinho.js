@@ -1,4 +1,8 @@
+/*================ CLASSE CHÃO =============
+//desenhar
+*/
 class Chao {
+    //construtor que deve receber como parametro essas informações
     constructor(id, imagem, x, y, largura, altura) {
         this.id = id;
         this.imagem = imagem;
@@ -8,76 +12,113 @@ class Chao {
         this.altura = altura;
     }
 
+    //metodo desenhar, pega o conexto usado no canvas
     desenhar(context) {
         context.drawImage(this.imagem, this.x, this.y, this.largura, this.altura);
     }
 }
 
-
+/*================ CLASSE CAIXA =============
+//desenhar
+*/
 class Caixa {
-    constructor(id, imagem, x, y, largura, altura) {
+    //construtor que deve receber como parametro essas informações
+    constructor(id, imagem, x, y, largura, altura,  popUpAtivo=false) { 
         this.id = id;
         this.imagem = imagem;
         this.x = x;
         this.y = y;
         this.largura = largura;
         this.altura = altura;
+        this.popUpAtivo = popUpAtivo;//todo popUp de descrição começam falsol (amarelos), quando verdadeiro fica azul, pois foi selecionado para push
     }
 
+    //metodo desenhar, pega o conexto usado no canvas
     desenhar(context) {
         context.drawImage(this.imagem, this.x, this.y, this.largura, this.altura);
     }
 }
 
+
+
+/*================ CLASSE JOGO =============
+//criarElemento
+//estoque
+//desenharElemento
+//iniciarDesenho
+//iniciar
+*/
 
 class Jogo {
     constructor(canvasId) {
-        this.canvas = document.getElementById(canvasId);
-        this.context = this.canvas.getContext("2d");
+        //metodo desenhar, pega o conexto usado no canvas
+        this.canvas = document.getElementById(canvasId);  //o canvas vai ganharo id canvas
+        this.context = this.canvas.getContext("2d");      //o context vai ganhar o contexto do canvas, 2d
 
-        this.chaoImg = null;
-        this.caixaImg = null;
+        this.chaoImg = null;                              //imagem do chão ainda em null
+        this.caixaImg = null;                             //imagem da  caixa ainda em null
 
-        this.instanciaCaixa = null;
-        this.instanciaChao = null;
+        this.instanciaCaixa = null;                       //a instancia caixa ainda em null
+        this.instanciaChao = null;                        //a instancia chão ainda em null
 
-        this.pilha=[];
+        this.pilha=[];                                    //a pilha real que recebe push, vai ser colocada nesse aray, ainda vazio
+        this.pilhaEstoque=[];                             //a pilha estoque ainda vazia, mas ela vai ganhar as caixas que ainda não tiveram push
 
-        this.operacao = new Operacao(this);  // instancia operacao
-
+        this.operacao = new Operacao(this);              // instancia operacao
 
     }
+
 
 
     criarElementos() {
-        //instanciamos  o Chão
-        this.instanciaChao = new Chao(1, this.chaoImg, 240, 252, 378, 180);
-        
-        
+        //instanciamos  o Chão, recebendo os parametros
+        this.instanciaChao = new Chao(1, this.chaoImg, 140, 282, 378, 180);
+        //chama o estoque
+        this.estoque();  
+    }
+
+
+    estoque(){
+        let posicaoEstoque=0.5;
+        for(let j=0;j<4;j++){
+            // Cria as instancias da caixas, como vai de 0 a 4, criará 4 caixas para o estoque
+            const caixinha = new Caixa(j, this.caixaImg, 752, posicaoEstoque, 128, 128);  
+            posicaoEstoque+=125; 
+            //da push nessa caixa criada
+            this.pilhaEstoque.push(caixinha);
+        }
+
     }
 
     desenharElementos() {
-        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);    //pega o context do canva, aquilo do livro (não sei bem essa parte do codigo) ***********************************
+        //aqui desenha oque vemos na tela, primeiro ele apaga o desenho anterior
+        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        //se tiver a instanciaChão
         if (this.instanciaChao){                                                
-            this.instanciaChao.desenhar(this.context);                          //faz a instancia desse chão chamar o desenhar passando o context como parametro
+            this.instanciaChao.desenhar(this.context);           //faz a instancia desse chão chamar o metodo desenhar passando o context como parametro
         }
         
         // Desenha todas as caixas da pilha, da base para o topo
         //pseudo => Equanto o i for menor doque a quantidade da pilha (lenghth) desenha e depois soma 1
-        //fica assim, mas depois vou ver se consigo usar o size etc
         for (let i = 0; i < this.pilha.length; i++) {      
             this.pilha[i].desenhar(this.context);
         }
         
+        // Desenha todas as caixas do estoque
+        for (let i = 0; i < this.pilhaEstoque.length; i++) {
+            this.pilhaEstoque[i].desenhar(this.context);
+        }
+
     }
 
 
     iniciarDesenho() {                              //teste do onload
-        if (this.chaoImg) {        //se a imagem do chão tiver sido carregada e a imagem da caixa
+        if (this.chaoImg && this.caixaImg) {        //se a imagem do chão tiver sido carregada e a imagem da caixa
             this.criarElementos();                  //faça essa instancia criarElemento
             this.desenharElementos();               //depos de criar as instancias com criarElementos, desenhamos elemento
         }
     }
+
 
 
     iniciar() {
@@ -98,8 +139,9 @@ class Jogo {
         //intanciando a imagem do CAIXA
         const caixaImg = new Image();
 
-        caixaImg.onload = () => {           //trechinho do codigo para carregar a imagem do CHAO
-            this.caixaImg = caixaImg;       //para essa intancia colocamos a imagem do CHAO
+        caixaImg.onload = () => {           //trechinho do codigo para carregar a imagem da caixa
+            this.caixaImg = caixaImg;       //para essa intancia colocamos a imagem da caixa
+            this.iniciarDesenho();
         };
 
         caixaImg.onerror = () => {
@@ -110,6 +152,10 @@ class Jogo {
         
     }
 }
+
+
+
+
 
 
 // quando ocorre o apertar do botão push ou pop (estou fazendo o push primeiro) ele chama a operação
@@ -131,6 +177,18 @@ class Operacao {
             return;
         }
 
+        let indiceSelecionado =-1;
+        for (let i = 0; i < 4; i++) {
+            if (this.jogo.pilhaEstoque[i].popUpAtivo === true) {
+                indiceSelecionado = i;
+                break;
+            }
+        }
+
+        // Se nenhum popUp foi selecionado, não faz o push
+        if (indiceSelecionado === -1) {
+            return;
+        }
 
 
         this.emAndamento = true;                       //se o atributo emAndamento for falso, mudamos para verdadeiro
@@ -138,16 +196,16 @@ class Operacao {
 
         // Índice que esta nova caixa vai ocupar
         const indice = this.jogo.pilha.length;  //pega o indice atual que é lido pelo length na pilha
-        const id = indice + 1;               //o id da nova caixa vai ser o indice + 1
+        const id = indice + 1;                  //o id da nova caixa vai ser o indice + 1
 
 
 
         // Cria a caixa surgindo no topo, alinhada horizontalmente com o centro do chão
-        const caixinha = new Caixa(id, this.jogo.caixaImg, 364, 100, 128, 128);
+        const caixinha = new Caixa(id, this.jogo.caixaImg, 264, 40, 128, 128);
         this.jogo.pilha.push(caixinha);
-
+        
        // calculo agora não é só para uma caixinha, agora temos que calcular a proxima, e a proxima etc
-        const baseY = 236;                              // Posição final da primeira caixa dentro da pilha
+        const baseY = 266;                              // Posição final da primeira caixa dentro da pilha
         const espaco_entre_caixas = 70;                         // quanto cada caixa acima sobe em relação à anterior
         const destinoY = baseY - (indice * espaco_entre_caixas);
         const velocidade = 5;                           // velocidade que a caixa vai descer
@@ -164,12 +222,54 @@ class Operacao {
 
                 requestAnimationFrame(animar);         //requestAnimationFrame com o parametro animar
             } else { 
+                this.jogo.pilhaEstoque[indiceSelecionado].popUpAtivo = false;
+                if (indiceSelecionado === 0) document.getElementById("A").classList.add("verde");
+                if (indiceSelecionado === 1) document.getElementById("B").classList.add("verde");
+                if (indiceSelecionado === 2) document.getElementById("C").classList.add("verde");
+                if (indiceSelecionado === 3) document.getElementById("D").classList.add("verde");
                 this.emAndamento = false;               //se a caixa ja esta no destino emAndamento atualiza para false
             }
         };
 
         animar();                                       //chama animar
     }
+
+
+    pop(){
+        const caixinha = this.jogo.pilha.pop();
+        
+        this.jogo.desenharElementos(); //lembra que o desenharElemento apaga tudo e desenha o array todo, se damos pop, o desenharElemento apaga tudo e desenha o array todo, mas dessa vez como o array não tera o ultimo elemento porque tiramos , ele não é desenhado
+
+        return caixinha;
+    }
+    
+
+
+
+    selecao(idCSS) {
+        for (let i = 0; i < 4; i++) {
+            let botao;
+
+            if (i === 0) {
+                botao = document.getElementById("A");
+            } else if (i === 1) {
+                botao = document.getElementById("B");
+            } else if (i === 2) {
+                botao = document.getElementById("C");
+            } else if (i === 3) {
+                botao = document.getElementById("D");
+            }
+
+            if (i === idCSS) {
+                this.jogo.pilhaEstoque[i].popUpAtivo = true;
+                botao.classList.add("azul");
+            } else {
+                this.jogo.pilhaEstoque[i].popUpAtivo = false;
+                botao.classList.remove("azul");
+            }
+        }
+    }
+
 }
 
 
@@ -181,3 +281,32 @@ jogo.iniciar();
 document.getElementById("botaozinhoPush").addEventListener("click", () => {
     jogo.operacao.push();
 });
+
+
+// Evento dos botãos popUp
+document.getElementById("A").addEventListener("click", () => {
+    jogo.operacao.selecao(0);
+});
+
+// Evento dos botãos popUp
+document.getElementById("B").addEventListener("click", () => {
+    jogo.operacao.selecao(1);
+});
+
+// Evento dos botãos popUp
+document.getElementById("C").addEventListener("click", () => {
+    jogo.operacao.selecao(2);
+});
+
+// Evento dos botãos popUp
+document.getElementById("D").addEventListener("click", () => {
+    jogo.operacao.selecao(3);
+});
+
+
+// Evento do botão POP
+document.getElementById("botaozinhoPop").addEventListener("click", () => {
+    jogo.operacao.pop();
+});
+
+
