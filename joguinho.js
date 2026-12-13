@@ -106,7 +106,9 @@ class Jogo {
         
         // Desenha todas as caixas do estoque
         for (let i = 0; i < this.pilhaEstoque.length; i++) {
-            this.pilhaEstoque[i].desenhar(this.context);
+            if (this.pilhaEstoque[i]!=null){ //se o estoque de pilhas não estiver fazio  
+                this.pilhaEstoque[i].desenhar(this.context);
+            }
         }
 
     }
@@ -163,6 +165,9 @@ class Operacao {
     constructor(jogo) {
         this.jogo = jogo;
         this.emAndamento = false;
+
+        this.caixasRemovidas = [];
+        this.indicesRemovidos = [];
     }
 
     push() {
@@ -178,18 +183,22 @@ class Operacao {
         }
 
         let indiceSelecionado =-1;
-        for (let i = 0; i < 4; i++) {
-            if (this.jogo.pilhaEstoque[i].popUpAtivo === true) {
+        for (let i = 0; i < this.jogo.pilhaEstoque.length; i++) {
+            if (this.jogo.pilhaEstoque[i] != null && this.jogo.pilhaEstoque[i].popUpAtivo === true) {
                 indiceSelecionado = i;
                 break;
             }
         }
-
         // Se nenhum popUp foi selecionado, não faz o push
         if (indiceSelecionado === -1) {
             return;
         }
 
+        const caixaSelecionada = this.jogo.pilhaEstoque[indiceSelecionado];
+        
+        this.caixasRemovidas.push(caixaSelecionada);
+        this.indicesRemovidos.push(indiceSelecionado);
+        this.emAndamento = true;
 
         this.emAndamento = true;                       //se o atributo emAndamento for falso, mudamos para verdadeiro
  
@@ -203,7 +212,10 @@ class Operacao {
         // Cria a caixa surgindo no topo, alinhada horizontalmente com o centro do chão
         const caixinha = new Caixa(id, this.jogo.caixaImg, 264, 40, 128, 128);
         this.jogo.pilha.push(caixinha);
-        
+        this.remover(indiceSelecionado);
+
+
+
        // calculo agora não é só para uma caixinha, agora temos que calcular a proxima, e a proxima etc
         const baseY = 266;                              // Posição final da primeira caixa dentro da pilha
         const espaco_entre_caixas = 70;                         // quanto cada caixa acima sobe em relação à anterior
@@ -222,7 +234,7 @@ class Operacao {
 
                 requestAnimationFrame(animar);         //requestAnimationFrame com o parametro animar
             } else { 
-                this.jogo.pilhaEstoque[indiceSelecionado].popUpAtivo = false;
+                caixaSelecionada.popUpAtivo = false;
                 if (indiceSelecionado === 0) document.getElementById("A").classList.add("verde");
                 if (indiceSelecionado === 1) document.getElementById("B").classList.add("verde");
                 if (indiceSelecionado === 2) document.getElementById("C").classList.add("verde");
@@ -235,19 +247,27 @@ class Operacao {
     }
 
 
-    pop(){
+    pop() {
+        if (this.jogo.pilha.length === 0){
+            return;
+        }
+
         const caixinha = this.jogo.pilha.pop();
-        
-        this.jogo.desenharElementos(); //lembra que o desenharElemento apaga tudo e desenha o array todo, se damos pop, o desenharElemento apaga tudo e desenha o array todo, mas dessa vez como o array não tera o ultimo elemento porque tiramos , ele não é desenhado
+
+        const caixaOriginal = this.caixasRemovidas.pop();
+        const indiceOriginal = this.indicesRemovidos.pop();
+
+        this.jogo.pilhaEstoque[indiceOriginal] = caixaOriginal;
+
+        this.jogo.desenharElementos();
 
         return caixinha;
     }
-    
 
 
 
     selecao(idCSS) {
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < this.jogo.pilhaEstoque.length; i++) {
             let botao;
 
             if (i === 0) {
@@ -260,6 +280,11 @@ class Operacao {
                 botao = document.getElementById("D");
             }
 
+            // Se a posição estiver vazia, pula para a próxima
+            if (this.jogo.pilhaEstoque[i] == null) {
+                continue;
+            }
+
             if (i === idCSS) {
                 this.jogo.pilhaEstoque[i].popUpAtivo = true;
                 botao.classList.add("azul");
@@ -269,6 +294,26 @@ class Operacao {
             }
         }
     }
+
+
+    remover(indiceSelecionado){//poderia usar o this.jogo.pilhaEstoque.splice(indiceSelecionado, 1);, splice tirar o objeto do array, mas quer criar o codigo, sem tercerizar (tirando o pop/push)
+        const aux = [];                                               //array auxiliar
+        let indiceAux = 0;                                            //inidice Do auxiliar
+
+        for (let i = 0; i < this.jogo.pilhaEstoque.length; i++) {     //enquanto chegar no limite do estoque
+            if (i !== indiceSelecionado) {                            //se o indice for igua ao selecionado
+                aux[indiceAux] = this.jogo.pilhaEstoque[i];           //o auxiliar receberá o objeto do estoque, se não só pulará e testará o indice adiante                                 
+            }else{
+                aux[indiceAux]=null;
+            }
+            indiceAux++; 
+        }
+
+        this.jogo.pilhaEstoque = aux;                                 //atualiza a pilhaEstoque, ela se tornará a auxiliar
+        this.jogo.desenharElementos();                                //desenha tudo sem a caixa que foi removida e dada push
+    }
+    
+
 
 }
 
@@ -308,5 +353,8 @@ document.getElementById("D").addEventListener("click", () => {
 document.getElementById("botaozinhoPop").addEventListener("click", () => {
     jogo.operacao.pop();
 });
+
+
+
 
 
