@@ -153,6 +153,22 @@ class Jogo {
         caixaImg.src = "caixa.png";
         
     }
+
+    proximaFase() {
+        this.pilha = [];
+        this.pilhaEstoque = [];
+        this.operacao.caixasRemovidas = [];
+        this.operacao.indicesRemovidos = [];
+        this.operacao.emAndamento = false;
+
+        document.getElementById("A").classList.remove("verde", "azul");
+        document.getElementById("B").classList.remove("verde", "azul");
+        document.getElementById("C").classList.remove("verde", "azul");
+        document.getElementById("D").classList.remove("verde", "azul");
+
+        this.estoque();
+        this.desenharElementos();
+    }
 }
 
 
@@ -200,12 +216,11 @@ class Operacao {
         this.indicesRemovidos.push(indiceSelecionado);
         this.emAndamento = true;
 
-        this.emAndamento = true;                       //se o atributo emAndamento for falso, mudamos para verdadeiro
  
 
         // Índice que esta nova caixa vai ocupar
         const indice = this.jogo.pilha.length;  //pega o indice atual que é lido pelo length na pilha
-        const id = indice + 1;                  //o id da nova caixa vai ser o indice + 1
+        const id = caixaSelecionada.id + 1;                  //o id da nova caixa vai ser o indice + 1
 
 
 
@@ -240,8 +255,14 @@ class Operacao {
                 if (indiceSelecionado === 2) document.getElementById("C").classList.add("verde");
                 if (indiceSelecionado === 3) document.getElementById("D").classList.add("verde");
                 this.emAndamento = false;               //se a caixa ja esta no destino emAndamento atualiza para false
+            
+                if (this.jogo.pilha.length === 4) {
+                        this.gabarito();
+                }
             }
+            
         };
+        
 
         animar();                                       //chama animar
     }
@@ -258,6 +279,11 @@ class Operacao {
         const indiceOriginal = this.indicesRemovidos.pop();
 
         this.jogo.pilhaEstoque[indiceOriginal] = caixaOriginal;
+
+        if (indiceOriginal === 0) document.getElementById("A").classList.remove("verde", "azul");
+        if (indiceOriginal === 1) document.getElementById("B").classList.remove("verde", "azul");
+        if (indiceOriginal === 2) document.getElementById("C").classList.remove("verde", "azul");
+        if (indiceOriginal === 3) document.getElementById("D").classList.remove("verde", "azul");
 
         this.jogo.desenharElementos();
 
@@ -313,7 +339,29 @@ class Operacao {
         this.jogo.desenharElementos();                                //desenha tudo sem a caixa que foi removida e dada push
     }
     
+    gabarito(){
+        let errou = false;
 
+        if (this.jogo.pilha[0].id !== 1) {
+            errou = true;
+        }
+        if (this.jogo.pilha[1].id !== 2) {
+            errou = true;
+        }
+        if (this.jogo.pilha[2].id !== 4) {
+            errou = true;
+        }
+        if (this.jogo.pilha[3].id !== 3) {
+            errou = true;
+        }
+
+        if (errou) {
+            alert("PopUp de erro: ordem incorreta na pilha!"); // troque aqui pelo seu popUp de erro
+        } else {
+            alert("PopUp de acerto: gabarito correto! Ao apertar OK, voce será direcionado para a proxima fase."); // troque aqui pelo seu popUp de acerto
+            this.jogo.proximaFase();
+        }
+    }
 
 }
 
