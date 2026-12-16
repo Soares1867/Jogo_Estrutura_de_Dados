@@ -1,6 +1,7 @@
 /*================ CLASSE CHÃO =============
 //desenhar
 */
+
 class Chao {
     //construtor que deve receber como parametro essas informações
     constructor(id, imagem, x, y, largura, altura) {
@@ -18,9 +19,11 @@ class Chao {
     }
 }
 
+
 /*================ CLASSE CAIXA =============
 //desenhar
 */
+
 class Caixa {
     //construtor que deve receber como parametro essas informações
     constructor(id, imagem, x, y, largura, altura,  popUpAtivo=false) { 
@@ -38,7 +41,6 @@ class Caixa {
         context.drawImage(this.imagem, this.x, this.y, this.largura, this.altura);
     }
 }
-
 
 
 /*================ CLASSE JOGO =============
@@ -69,7 +71,6 @@ class Jogo {
     }
 
 
-
     criarElementos() {
         //instanciamos  o Chão, recebendo os parametros
         this.instanciaChao = new Chao(1, this.chaoImg, 140, 282, 378, 180);
@@ -87,8 +88,8 @@ class Jogo {
             //da push nessa caixa criada
             this.pilhaEstoque.push(caixinha);
         }
-
     }
+
 
     desenharElementos() {
         //aqui desenha oque vemos na tela, primeiro ele apaga o desenho anterior
@@ -122,7 +123,6 @@ class Jogo {
     }
 
 
-
     iniciar() {
         //intanciando a imagem do CHAO
         const chaoImg = new Image();  
@@ -151,8 +151,8 @@ class Jogo {
         };
 
         caixaImg.src = "caixa.png";
-        
     }
+
 
     proximaFase() {
         this.pilha = [];
@@ -172,9 +172,13 @@ class Jogo {
 }
 
 
-
-
-
+/*================ CLASSE OPERAÇÃO =============
+//push
+//pop
+//selecao
+//remove
+//gabarito
+*/
 
 // quando ocorre o apertar do botão push ou pop (estou fazendo o push primeiro) ele chama a operação
 class Operacao {
@@ -190,8 +194,6 @@ class Operacao {
         if (this.emAndamento) {                        //iniciamos o atributo emAndamento falso, quando ele for verdadeiro vai entrar aqui e retornar
             return;
         }
-
-
 
         if (!this.jogo.caixaImg) {
             console.log("Imagem da caixa ainda não carregou!");
@@ -291,7 +293,6 @@ class Operacao {
     }
 
 
-
     selecao(idCSS) {
         for (let i = 0; i < this.jogo.pilhaEstoque.length; i++) {
             let botao;
@@ -339,6 +340,7 @@ class Operacao {
         this.jogo.desenharElementos();                                //desenha tudo sem a caixa que foi removida e dada push
     }
     
+
     gabarito(){
         let errou = false;
 
@@ -366,8 +368,82 @@ class Operacao {
 }
 
 
-const jogo = new Jogo("canvas");  // instancia um jogo
-jogo.iniciar();
+/*================ CLASSE ROTEIRO =============
+// Guarda as fases do roteiro e controla qual fase está ativa
+*/
+class Roteiro{
+    constructor(){
+        this.roteiro=null;
+    }
+
+    roteiro1(){
+        /*
+        const fase[11, 12, 13, 14];
+        faseAtual=11;
+        for(let faseAtual=11; faseAtual<=14; faseAtual++){
+            const jogo = new Jogo("canvas");  // instancia um jogo
+            jogo.iniciar(faseAtual);
+
+            if(faseAtual=== 11){
+
+            }
+                
+            if(faseAtual===12){
+                popUp para colocar e ver resposta
+                popUp para ir para a proxima fase
+                colocar um 4 push aqui para a fase ja começar com o push (ordenar)
+                textoDesafio html inner: "Desafio 2: (...) As caixas estão dispostas: id x (...)"
+            }  
+
+
+            if(faseAtual===13){
+                colocar um 4 push aqui para a fase ja começar com o push (ordenar)
+                textoDesafio html inner: "Desafio 3: (...) As caixas estão dispostas: id x (...)"
+            }
+
+
+            if(faseAtual===14){
+                colocar um 4 push aqui para a fase ja começar com o push (ordenar)
+                textoDesafio html inner: "Desafio 4: (...) As caixas estão dispostas: id x (...)"
+            }
+
+            faseAtual++;
+
+        }
+        */
+    }
+
+    roteiro2(){
+        //const fase[21, 22, 23, 24];
+        //faseAtual=21;
+        //const jogo = new Jogo("canvas");  // instancia um jogo
+        //jogo.iniciar();
+        //
+    }
+}
+
+
+/*=======================  EVENTOS  =================*/
+
+const jogo = new Jogo("canvas");  // instancia um jogo     //x
+jogo.iniciar();                                            //x
+
+/*
+click para roteiro 1{
+    ao apertar
+    const roteiro1 = new Roteiro;
+    roteiro.roteiro1();
+    
+}
+
+
+click para roteiro 2{
+    ao apertar
+    const roteiro2 = new Roteiro;
+    roteiro.roteiro2();
+    
+}
+*/
 
 
 // Evento do botão PUSH
@@ -381,15 +457,18 @@ document.getElementById("A").addEventListener("click", () => {
     jogo.operacao.selecao(0);
 });
 
+
 // Evento dos botãos popUp
 document.getElementById("B").addEventListener("click", () => {
     jogo.operacao.selecao(1);
 });
 
+
 // Evento dos botãos popUp
 document.getElementById("C").addEventListener("click", () => {
     jogo.operacao.selecao(2);
 });
+
 
 // Evento dos botãos popUp
 document.getElementById("D").addEventListener("click", () => {
@@ -401,6 +480,7 @@ document.getElementById("D").addEventListener("click", () => {
 document.getElementById("botaozinhoPop").addEventListener("click", () => {
     jogo.operacao.pop();
 });
+
 
 
 
